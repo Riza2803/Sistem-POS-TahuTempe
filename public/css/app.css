@@ -1,0 +1,193 @@
+:root {
+    --palette-bg-canvas: #ffffff;
+    --palette-bg-surface: #f2f2f2;
+    --palette-bg-primary-core: #ff385c;
+    --palette-bg-tertiary-core: #e00b41;
+    --palette-text-primary: #222222;
+    --palette-text-secondary: #6a6a6a;
+    --palette-text-primary-error: #c13515;
+    --palette-border: #c1c1c1;
+    --palette-divider: #ebebeb;
+    --shadow-card: rgba(0, 0, 0, 0.02) 0px 0px 0px 1px, rgba(0, 0, 0, 0.04) 0px 2px 6px, rgba(0, 0, 0, 0.1) 0px 4px 8px;
+    --shadow-hover: rgba(0, 0, 0, 0.08) 0px 4px 12px;
+}
+
+body {
+    background-color: var(--palette-bg-canvas);
+    color: var(--palette-text-primary);
+    font-family: 'Nunito Sans', -apple-system, system-ui, Roboto, 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+a[href],
+button:not(:disabled),
+select:not(:disabled),
+summary,
+label[for] {
+    cursor: pointer;
+}
+
+button:disabled,
+select:disabled,
+input:disabled {
+    cursor: not-allowed;
+}
+
+:focus-visible {
+    outline: 2px solid var(--palette-text-primary);
+    outline-offset: 2px;
+}
+
+.number-mono {
+    font-variant-numeric: tabular-nums;
+}
+
+.heading-display {
+    letter-spacing: -0.44px;
+    line-height: 1.18;
+}
+
+.heading-feature {
+    letter-spacing: -0.18px;
+    line-height: 1.25;
+}
+
+.airbnb-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease;
+}
+
+.motion-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+}
+
+.motion-press:active {
+    transform: scale(0.98);
+}
+
+.parallax-stage {
+    position: relative;
+    overflow: hidden;
+}
+
+.parallax-layer {
+    will-change: transform;
+}
+
+.btn-primary-dark {
+    background-color: #222222;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-primary-dark:hover {
+    background-color: #e00b41;
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-brand {
+    background-color: #e00b41;
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-brand:hover {
+    background-color: #c10938;
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-outline-dark {
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #222222;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 150ms ease;
+}
+
+.btn-outline-dark:hover {
+    background-color: #f2f2f2;
+}
+
+.input-airbnb {
+    width: 100%;
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #c1c1c1;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-airbnb:focus {
+    border-color: #222222;
+    box-shadow: 0 0 0 2px #222222;
+    outline: none;
+}
+
+/* Loading Screen Overlay */
+.loading-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    transition: opacity 280ms ease, visibility 280ms ease;
+}
+
+.loading-overlay.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loading-bar-track {
+    width: 180px;
+    height: 4px;
+    border-radius: 9999px;
+    background-color: #f2f2f2;
+    overflow: hidden;
+}
+
+.loading-bar-fill {
+    width: 45%;
+    height: 100%;
+    border-radius: 9999px;
+    background-color: #ff385c;
+    animation: loading-slide 1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes loading-slide {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(320%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .loading-bar-fill {
+        animation: none;
+        width: 100%;
+    }
+}
