@@ -2,7 +2,7 @@
 
 Sistem Informasi Point of Sales (POS), Pembukuan Kas Harian, Kontrol Piutang Warung Langganan, dan Manajemen Bahan Baku & Supplier untuk Pabrik Tahu Tempe Mang Odoy.
 
-Dibangun dengan arsitektur **Laravel 12**, basis data **SQLite**, dan antarmuka responsif berbasis Airbnb Design System dengan nuansa warna artisanal tahu dan tempe.
+Dibangun dengan arsitektur **Laravel 12**, basis data **SQLite**, dan antarmuka responsif.
 
 ---
 
